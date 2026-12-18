@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realtime Clickstream Funnel Dashboard</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f4f6f8; color: #1c2733; }
+  header { background: #123a5f; color: #ffffff; padding: 24px 32px; }
+  header h1 { margin: 0 0 6px 0; font-size: 24px; }
+  header p { margin: 0; font-size: 14px; opacity: 0.9; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 40px 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .card { background: #ffffff; border: 1px solid #d9e1e8; border-radius: 10px; padding: 16px; }
+  .card .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #5b6b7a; }
+  .card .value { font-size: 28px; font-weight: bold; margin-top: 6px; }
+  .card .note { font-size: 12px; color: #5b6b7a; margin-top: 4px; }
+  section { background: #ffffff; border: 1px solid #d9e1e8; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+  section h2 { margin: 0 0 14px 0; font-size: 17px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e6ecf1; }
+  th { color: #5b6b7a; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
+  .bar-label { width: 130px; text-align: right; color: #33475b; }
+  .bar-track { flex: 1; background: #e6ecf1; border-radius: 6px; height: 20px; }
+  .bar { height: 20px; border-radius: 6px; background: #1f7a8c; }
+  .bar.hour { background: #e07a2f; }
+  .bar-value { width: 120px; color: #33475b; }
+  footer { font-size: 12px; color: #5b6b7a; text-align: center; padding: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Realtime Clickstream Funnel Dashboard</h1>
+  <p>Synthetic data - local simulation of an Event Hub / Kafka to Spark Structured Streaming to Delta Lake pipeline. Window: 2026-12-18T08:00:00Z for 6 hours, seed 42.</p>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><div class="label">Total events</div><div class="value">2,066</div><div class="note">all event types</div></div>
+    <div class="card"><div class="label">Sessions</div><div class="value">500</div><div class="note">simulated sessions</div></div>
+    <div class="card"><div class="label">Active users</div><div class="value">290</div><div class="note">distinct user_id</div></div>
+    <div class="card"><div class="label">Overall conversion</div><div class="value">16.40%</div><div class="note">purchase sessions / page_view sessions</div></div>
+    <div class="card"><div class="label">Orders</div><div class="value">82</div><div class="note">purchase events</div></div>
+    <div class="card"><div class="label">Revenue</div><div class="value">$9,643.77</div><div class="note">synthetic revenue</div></div>
+    <div class="card"><div class="label">Avg order value</div><div class="value">$117.61</div><div class="note">revenue / orders</div></div>
+    <div class="card"><div class="label">Avg events / minute</div><div class="value">6.04</div><div class="note">peak 14 at 2026-12-18 10:54 UTC</div></div>
+  </div>
+
+  <section>
+    <h2>Funnel - sessions by stage</h2>
+      <div class="bar-row"><span class="bar-label">page_view</span><div class="bar-track"><div class="bar" style="width:100.0%"></div></div><span class="bar-value">500 sessions</span></div>
+      <div class="bar-row"><span class="bar-label">product_view</span><div class="bar-track"><div class="bar" style="width:73.2%"></div></div><span class="bar-value">366 sessions</span></div>
+      <div class="bar-row"><span class="bar-label">add_to_cart</span><div class="bar-track"><div class="bar" style="width:33.4%"></div></div><span class="bar-value">167 sessions</span></div>
+      <div class="bar-row"><span class="bar-label">checkout</span><div class="bar-track"><div class="bar" style="width:20.6%"></div></div><span class="bar-value">103 sessions</span></div>
+      <div class="bar-row"><span class="bar-label">purchase</span><div class="bar-track"><div class="bar" style="width:16.4%"></div></div><span class="bar-value">82 sessions</span></div>
+    <table>
+      <tr><th>Stage</th><th>Sessions</th><th>Events</th><th>From previous</th><th>From start</th></tr>
+      <tr><td>page_view</td><td>500</td><td>983</td><td>100.00%</td><td>100.00%</td></tr>
+      <tr><td>product_view</td><td>366</td><td>731</td><td>73.20%</td><td>73.20%</td></tr>
+      <tr><td>add_to_cart</td><td>167</td><td>167</td><td>45.63%</td><td>33.40%</td></tr>
+      <tr><td>checkout</td><td>103</td><td>103</td><td>61.68%</td><td>20.60%</td></tr>
+      <tr><td>purchase</td><td>82</td><td>82</td><td>79.61%</td><td>16.40%</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Events per hour (UTC)</h2>
+      <div class="bar-row"><span class="bar-label">08:00 UTC</span><div class="bar-track"><div class="bar hour" style="width:97.5%"></div></div><span class="bar-value">386 events</span></div>
+      <div class="bar-row"><span class="bar-label">09:00 UTC</span><div class="bar-track"><div class="bar hour" style="width:81.1%"></div></div><span class="bar-value">321 events</span></div>
+      <div class="bar-row"><span class="bar-label">10:00 UTC</span><div class="bar-track"><div class="bar hour" style="width:100.0%"></div></div><span class="bar-value">396 events</span></div>
+      <div class="bar-row"><span class="bar-label">11:00 UTC</span><div class="bar-track"><div class="bar hour" style="width:86.1%"></div></div><span class="bar-value">341 events</span></div>
+      <div class="bar-row"><span class="bar-label">12:00 UTC</span><div class="bar-track"><div class="bar hour" style="width:96.0%"></div></div><span class="bar-value">380 events</span></div>
+      <div class="bar-row"><span class="bar-label">13:00 UTC</span><div class="bar-track"><div class="bar hour" style="width:61.1%"></div></div><span class="bar-value">242 events</span></div>
+  </section>
+
+  <section>
+    <h2>Top products by product views</h2>
+    <table>
+      <tr><th>Product ID</th><th>Product</th><th>Views</th><th>Purchases</th><th>Revenue</th></tr>
+      <tr><td>P003</td><td>4K USB-C Monitor</td><td>74</td><td>8</td><td>$2,799.92</td></tr>
+      <tr><td>P009</td><td>Organic Cotton Hoodie</td><td>65</td><td>10</td><td>$1,024.00</td></tr>
+      <tr><td>P011</td><td>Bluetooth Speaker</td><td>63</td><td>6</td><td>$559.93</td></tr>
+      <tr><td>P012</td><td>Yoga Mat Pro</td><td>62</td><td>3</td><td>$119.85</td></tr>
+      <tr><td>P010</td><td>Slim-Fit Denim Jeans</td><td>61</td><td>7</td><td>$468.00</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Top pages by events</h2>
+    <table>
+      <tr><th>Page</th><th>Events</th></tr>
+      <tr><td>/cart</td><td>167</td></tr>
+      <tr><td>/category/outdoors</td><td>153</td></tr>
+      <tr><td>/category/apparel</td><td>151</td></tr>
+      <tr><td>/search</td><td>143</td></tr>
+      <tr><td>/</td><td>141</td></tr>
+    </table>
+  </section>
+</main>
+<footer>Synthetic data generated locally by src/simulate_and_aggregate.py - no real customer data. Plain local simulation of the streaming design in README.md.</footer>
+</body>
+</html>
